@@ -47,7 +47,7 @@
       var next = html.classList.contains('light-mode') ? 'dark' : 'light';
       applyTheme(next);
       // Como un interruptor de luz: claro = prendido, oscuro = apagado
-      window.Sound.play(next === 'light' ? 'on' : 'off');
+      window.Sound.play(next === 'light' ? 'switch-on' : 'switch-off');
     });
   }
 
@@ -112,7 +112,9 @@
 
     langBtn.addEventListener('click', function () {
       var current = document.documentElement.lang || 'es';
-      applyLang(current === 'es' ? 'en' : 'es');
+      var next = current === 'es' ? 'en' : 'es';
+      applyLang(next);
+      window.Sound.play('lang', { variant: next });
     });
   }
 

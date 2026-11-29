@@ -78,11 +78,11 @@
       '<a class="skip-link" href="#" data-skip-link data-i18n="a11y.skip">Saltar al contenido</a>' +
       '<header class="site-header" id="site-header">' +
         '<div class="site-header__inner">' +
-          '<a class="site-header__brand" href="' + (isHome ? '#inicio' : 'index.html') + '" data-sound="halo" data-i18n-label="a11y.home" aria-label="Facu — Inicio">' +
+          '<a class="site-header__brand" href="' + (isHome ? '#inicio' : 'index.html') + '" data-sound="thock" data-i18n-label="a11y.home" aria-label="Facu — Inicio">' +
             '<svg class="site-header__logo" viewBox="0 0 1515 623" focusable="false" aria-hidden="true"></svg>' +
           '</a>' +
           '<nav class="site-header__nav" data-i18n-label="a11y.mainNav" aria-label="Navegación principal">' +
-            '<ul class="site-header__list">' + navItems('site-header__link', 'halo') + '</ul>' +
+            '<ul class="site-header__list">' + navItems('site-header__link', 'thock') + '</ul>' +
           '</nav>' +
           '<div class="site-header__actions" role="group" data-i18n-label="a11y.controls" aria-label="Controles del sitio">' +
             /* aria-pressed="true" = sonido activado. Un solo ícono: las ondas se apagan y la X se dibuja al silenciar. */
@@ -109,7 +109,7 @@
                 '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>' +
               '</svg>' +
             '</button>' +
-            '<button class="site-header__btn site-header__btn--lang" type="button" aria-pressed="false" data-sound="halo" data-lang-btn>' +
+            '<button class="site-header__btn site-header__btn--lang" type="button" aria-pressed="false" data-lang-btn>' +
               '<span class="site-header__lang-text" data-i18n="lang.current">ES</span>' +
               '<svg class="site-header__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">' +
                 '<path d="M6 9l6 6 6-6"></path>' +

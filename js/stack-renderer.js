@@ -53,6 +53,7 @@
       items.forEach(function (item) {
         var badge = document.createElement('span');
         badge.className = 'stack-page__badge';
+        badge.setAttribute('data-sound-hover', 'blop');   // burbuja al pasar el cursor (js/sound.js)
 
         var iconHtml = window.Icons.svg(item.icon);
         badge.innerHTML = '<span class="stack-page__badge-icon">' + iconHtml + '</span><span class="stack-page__badge-text">' + item.name + '</span>';

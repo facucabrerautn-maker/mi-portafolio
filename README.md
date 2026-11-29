@@ -9,7 +9,7 @@ Sitio estático (HTML, CSS y JS sin dependencias). Se abre con cualquier servido
 | `index.html`, `sobre-mi.html`, `stack.html`, `contacto.html` | Páginas. Cada una declara `<html data-page="home\|about\|stack\|contact">`. |
 | `js/layout.js` | Define `<site-loader>`, `<site-header>` y `<site-footer>`: se editan una sola vez para todas las páginas. La intro se muestra una vez por sesión (y al recargar). |
 | `js/i18n.js` | Textos ES/EN, títulos y descripciones por página, etiquetas ARIA. Se carga antes que el resto. |
-| `js/sound.js` + `assets/sounds/` | Sonidos de la interfaz (apagados por defecto). `data-sound="nombre"` en un elemento lo hace sonar al hacer clic; ver comentarios del archivo para sumar más. |
+| `js/sound.js` + `assets/sounds/` | Sonidos de la interfaz (apagados por defecto; solo `on`/`off` del altavoz son archivos). Casi todo se sintetiza con Web Audio. `data-sound="nombre"` hace sonar un elemento al hacer clic y `data-sound-hover="nombre"` al pasar el cursor (nombres disponibles en el encabezado del archivo). |
 | `js/site-header.js` | Tema claro/oscuro, sonido, idioma, cabecera con fondo al hacer scroll. |
 | `js/sky.js` | Cielo: estrellas (oscuro) y nubes (claro) en un solo canvas. |
 | `js/loader.js` + `assets/logo-paths.js` | Intro con el logo dibujándose y logo de la cabecera. |
