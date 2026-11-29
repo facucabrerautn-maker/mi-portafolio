@@ -38,6 +38,7 @@
     contacts.forEach(function (contact) {
       var a = document.createElement('a');
       a.className = 'contact-page__link';
+      a.setAttribute('data-sound-hover', 'card');   // mismo sonido que las tarjetas de Stack (js/sound.js)
       a.href = contact.href;
       a.rel = contact.external ? 'noopener noreferrer' : '';
       if (contact.external) a.target = '_blank';

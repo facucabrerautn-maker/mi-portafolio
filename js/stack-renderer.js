@@ -39,6 +39,7 @@
 
       var card = document.createElement('div');
       card.className = 'stack-page__card';
+      card.setAttribute('data-sound-hover', 'card');   // js/sound.js
 
       var title = document.createElement('h3');
       title.className = 'stack-page__card-title';

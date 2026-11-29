@@ -3,10 +3,12 @@
    - Casi todo se sintetiza con Web Audio: no hay archivos que descargar.
      (Solo "on" y "off", el sonido del botón de altavoz, vienen de assets/sounds/.)
    - Apagado por defecto: solo suena si la persona activa el botón de sonido de la cabecera.
-   - Desde HTML:  data-sound="thock"        → suena al hacer clic
+   - Desde HTML:  data-sound="creamy"       → suena al hacer clic
                   data-sound-hover="blop"   → suena al pasar el cursor (nunca en pantallas táctiles)
    - Desde JS:    Sound.play('switch-on')
-   - Nombres: thock · switch-on · switch-off · blop · lang · on · off
+   - Nombres: creamy · logo · switch-on · switch-off · lang · blop · card · on · off
+   - Los enlaces con data-sound esperan un instante antes de cambiar de página (si el sonido está activo),
+     para que se alcance a escuchar antes de que el navegador cargue la otra página.
    ========================================================================== */
 (function () {
   'use strict';
@@ -65,13 +67,27 @@
 
   /* ---------- Sonidos sintetizados ---------- */
   var SYNTH = {
-    // Tecla de teclado mecánico "creamy / thocky": cuerpo grave y redondo, golpe seco y apenas un "tick"
-    thock: function (c, out, n, t, v) {
-      var k = rand(0.95, 1.05);
-      tone(c, out, { t: t, from: 230 * k, to: 92 * k, sweep: 0.06, dur: 0.14, gain: 0.95, type: 'sine' });
-      tone(c, out, { t: t, from: 150 * k, to: 68 * k, sweep: 0.08, dur: 0.18, gain: 0.55, type: 'triangle' });
-      burst(c, out, n, { t: t, freq: 850 * k, q: 0.7, dur: 0.035, gain: 0.55 });
-      burst(c, out, n, { t: t, freq: 2600, q: 1.2, dur: 0.012, gain: 0.07 });
+    // Tecla de teclado mecánico "creamy": un golpe grave, redondo y apagado (todo pasa por un pasa-bajos),
+    // sin clic agudo. Es lo que se siente al hundir una tecla con switch lineal y espuma.
+    creamy: function (c, out, n, t) {
+      var k = rand(0.96, 1.04);
+      var soft = c.createBiquadFilter();
+      soft.type = 'lowpass'; soft.frequency.value = 1400; soft.Q.value = 0.5;
+      soft.connect(out);
+      tone(c, soft, { t: t, from: 175 * k, to: 86 * k, sweep: 0.09, dur: 0.2, gain: 0.9, attack: 0.005 });
+      tone(c, soft, { t: t, from: 112 * k, to: 62 * k, sweep: 0.1, dur: 0.22, gain: 0.6, type: 'triangle', attack: 0.006 });
+      burst(c, soft, n, { t: t, freq: 420 * k, q: 0.6, dur: 0.05, gain: 0.25 });
+    },
+
+    // Firma del logo: tres notas de marimba que suben y un destello al final. No se usa en ningún otro lado.
+    logo: function (c, out, n, t) {
+      var notes = [784, 1047, 1319];
+      for (var i = 0; i < notes.length; i++) {
+        var tt = t + i * 0.075, d = i === notes.length - 1 ? 0.34 : 0.16;
+        tone(c, out, { t: tt, from: notes[i], dur: d, gain: 0.3, attack: 0.004 });
+        tone(c, out, { t: tt, from: notes[i] * 3.01, dur: 0.07, gain: 0.07, attack: 0.003 });   // golpe de madera
+      }
+      tone(c, out, { t: t + 0.2, from: 2093, dur: 0.22, gain: 0.05, attack: 0.01 });             // destello
     },
 
     // Interruptor de luz: dos "clacs" de plástico, el segundo más suave (resorte). Subir = más agudo.
@@ -83,6 +99,14 @@
       var base = rand(330, 430);
       tone(c, out, { t: t, from: base, to: base * 2.3, sweep: 0.07, dur: 0.17, gain: 0.3, attack: 0.008 });
       tone(c, out, { t: t, from: base * 2, to: base * 4.2, sweep: 0.06, dur: 0.07, gain: 0.05, attack: 0.006 });
+    },
+
+    // Tarjetas: una burbuja más grave y lenta, con una pequeña onda detrás. Acompaña al "blop" de las burbujas.
+    card: function (c, out, n, t) {
+      var base = rand(190, 230);
+      tone(c, out, { t: t, from: base, to: base * 1.9, sweep: 0.11, dur: 0.24, gain: 0.22, attack: 0.012 });
+      var b2 = base * 2.4 * rand(0.95, 1.05);
+      tone(c, out, { t: t + 0.11, from: b2, to: b2 * 1.5, sweep: 0.06, dur: 0.12, gain: 0.07, attack: 0.008 });
     },
 
     // Idioma: dos notas suaves; ES suena más grave, EN más aguda
@@ -145,9 +169,26 @@
   }
 
   /* ---------- Eventos por atributo ---------- */
+  // Cuánto espera un enlace que cambia de página antes de navegar, para que su sonido se escuche entero
+  var NAV_DELAY = { creamy: 170, logo: 280 };
+
+  function changesPage(a, e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return false;
+    if (a.target && a.target !== '_self') return false;
+    if (a.origin !== location.origin) return false;
+    return !(a.pathname === location.pathname && a.hash);   // un ancla en la misma página no recarga
+  }
+
   document.addEventListener('click', function (e) {
     var el = e.target.closest && e.target.closest('[data-sound]');
-    if (el) play(el.getAttribute('data-sound'));
+    if (!el) return;
+    var name = el.getAttribute('data-sound');
+    play(name);
+    var a = el.closest('a[href]');
+    if (enabled && a && changesPage(a, e)) {
+      e.preventDefault();
+      setTimeout(function () { location.href = a.href; }, NAV_DELAY[name] || 170);
+    }
   });
 
   // Hover: solo con mouse, una vez al entrar al elemento y con un pequeño límite de frecuencia
