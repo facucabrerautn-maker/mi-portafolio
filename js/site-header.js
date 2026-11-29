@@ -44,36 +44,36 @@
     });
 
     themeBtn.addEventListener('click', function () {
-      var current = html.classList.contains('light-mode') ? 'light' : 'dark';
-      applyTheme(current === 'light' ? 'dark' : 'light');
+      var next = html.classList.contains('light-mode') ? 'dark' : 'light';
+      applyTheme(next);
+      // Como un interruptor de luz: claro = prendido, oscuro = apagado
+      window.Sound.play(next === 'light' ? 'on' : 'off');
     });
   }
 
-  /* ---------- Sound Toggle (placeholder) ----------
+  /* ---------- Sound Toggle ----------
    aria-pressed="true" = sonido activado; el ícono se anima solo desde CSS. */
   var soundBtn = document.querySelector('[data-sound-btn]');
   var SOUND_KEY = 'site-sound-enabled';
 
   function setSound(enabled) {
+    window.Sound.setEnabled(enabled);
     soundBtn.setAttribute('aria-pressed', String(enabled));
     soundBtn.setAttribute('aria-label', t(enabled ? 'a11y.soundOn' : 'a11y.soundOff'));
     try { localStorage.setItem(SOUND_KEY, String(enabled)); } catch (e) { /* sin storage */ }
   }
 
   function initSound() {
-    // Por defecto silenciado: todavía no hay sonidos y los navegadores exigen un gesto del usuario para reproducir
+    // Por defecto silenciado: los navegadores exigen un gesto del usuario para reproducir audio
     setSound(readStored(SOUND_KEY) === 'true');
 
     soundBtn.addEventListener('click', function () {
       var newState = soundBtn.getAttribute('aria-pressed') !== 'true';
+      // Al silenciar, el sonido "off" se reproduce antes de apagar; al activar suena "on"
+      if (!newState) window.Sound.play('off', { force: true });
       setSound(newState);
+      if (newState) window.Sound.play('on');
 
-      // Placeholder para futura implementación de sonidos
-      if (newState && window.AudioContext) {
-        // Aquí se inicializaría el AudioContext cuando se implemente
-        // var ctx = new AudioContext();
-        // playClickSound(ctx);
-      }
     });
   }
 
