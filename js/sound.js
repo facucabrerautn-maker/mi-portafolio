@@ -67,39 +67,21 @@
 
   /* ---------- Sonidos sintetizados ---------- */
   var SYNTH = {
-    // Cabecera, "creamy": un deslizamiento suave y redondeado, como pasar la mano sobre algo blando.
-    // Ruido muy filtrado que sube y baja de brillo con entrada lenta (sin golpe), más un tono bajo que se desliza.
+    // Cabecera, "creamy": una tecla de teclado mecánico al tipear. Un "tok" corto y delicado en frecuencias medias
+    // (sin graves ni golpe), un destello mínimo del plástico al hundirse y un "tik" más suave al volver a subir.
     creamy: function (c, out, n, t) {
-      var k = rand(0.96, 1.05);
-      var dur = 0.26;
-      // Estela de aire suave
-      var src = c.createBufferSource();
-      var bp = c.createBiquadFilter();
-      var g = c.createGain();
-      src.buffer = n; src.loop = true;
-      bp.type = 'bandpass'; bp.Q.value = 0.9;
-      bp.frequency.setValueAtTime(420 * k, t);
-      bp.frequency.exponentialRampToValueAtTime(1050 * k, t + 0.1);
-      bp.frequency.exponentialRampToValueAtTime(520 * k, t + dur);
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.linearRampToValueAtTime(1.3, t + 0.05);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-      var soft = c.createBiquadFilter();           // redondea: sin nada de agudos
-      soft.type = 'lowpass'; soft.frequency.value = 1300; soft.Q.value = 0.4;
-      src.connect(bp); bp.connect(soft); soft.connect(g); g.connect(out);
-      src.start(t, Math.random() * 0.1); src.stop(t + dur + 0.02);
-      // Cuerpo: un tono grave y redondo que sube y baja despacio
-      var o = c.createOscillator();
-      var og = c.createGain();
-      o.type = 'sine';
-      o.frequency.setValueAtTime(230 * k, t);
-      o.frequency.exponentialRampToValueAtTime(330 * k, t + 0.09);
-      o.frequency.exponentialRampToValueAtTime(250 * k, t + dur);
-      og.gain.setValueAtTime(0.0001, t);
-      og.gain.linearRampToValueAtTime(0.3, t + 0.06);
-      og.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-      o.connect(og); og.connect(out);
-      o.start(t); o.stop(t + dur + 0.02);
+      var k = rand(0.97, 1.03);
+      var hp = c.createBiquadFilter();            // nada por debajo de ~300 Hz: cero "thud"
+      hp.type = 'highpass'; hp.frequency.value = 300; hp.Q.value = 0.5;
+      hp.connect(out);
+      // Al hundir la tecla
+      tone(c, hp, { t: t, from: 650 * k, to: 520 * k, sweep: 0.02, dur: 0.075, gain: 0.45, attack: 0.003 });
+      tone(c, hp, { t: t, from: 1250 * k, to: 1050 * k, sweep: 0.02, dur: 0.04, gain: 0.07, attack: 0.002 });
+      burst(c, hp, n, { t: t, filter: 'bandpass', freq: 2200 * k, q: 1.5, dur: 0.012, gain: 0.05 });
+      // Al soltarla: más suave y un poco más agudo
+      var t2 = t + 0.065;
+      tone(c, hp, { t: t2, from: 840 * k, to: 700 * k, sweep: 0.015, dur: 0.045, gain: 0.14, attack: 0.002 });
+      burst(c, hp, n, { t: t2, filter: 'bandpass', freq: 2800 * k, q: 1.5, dur: 0.01, gain: 0.03 });
     },
 
     // Interruptor de luz: dos "clacs" de plástico, el segundo más suave (resorte). Subir = más agudo.
@@ -182,7 +164,7 @@
 
   /* ---------- Eventos por atributo ---------- */
   // Cuánto espera un enlace que cambia de página antes de navegar, para que su sonido se escuche entero
-  var NAV_DELAY = { creamy: 200 };
+  var NAV_DELAY = { creamy: 140 };
 
   function changesPage(a, e) {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return false;
