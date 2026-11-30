@@ -6,7 +6,7 @@
    - Desde HTML:  data-sound="creamy"       → suena al hacer clic
                   data-sound-hover="blop"   → suena al pasar el cursor (nunca en pantallas táctiles)
    - Desde JS:    Sound.play('switch-on')
-   - Nombres: creamy · logo · switch-on · switch-off · lang · blop · card · on · off
+   - Nombres: creamy · switch-on · switch-off · lang · blop · card · on · off
    - Los enlaces con data-sound esperan un instante antes de cambiar de página (si el sonido está activo),
      para que se alcance a escuchar antes de que el navegador cargue la otra página.
    ========================================================================== */
@@ -29,7 +29,7 @@
 
   /* ---------- Piezas básicas ---------- */
   function makeNoise(c) {
-    var len = Math.floor(c.sampleRate * 0.25);
+    var len = Math.floor(c.sampleRate * 0.5);
     var b = c.createBuffer(1, len, c.sampleRate);
     var d = b.getChannelData(0);
     for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
@@ -67,27 +67,39 @@
 
   /* ---------- Sonidos sintetizados ---------- */
   var SYNTH = {
-    // Tecla de teclado mecánico "creamy": un golpe grave, redondo y apagado (todo pasa por un pasa-bajos),
-    // sin clic agudo. Es lo que se siente al hundir una tecla con switch lineal y espuma.
+    // Cabecera, "creamy": un deslizamiento suave y redondeado, como pasar la mano sobre algo blando.
+    // Ruido muy filtrado que sube y baja de brillo con entrada lenta (sin golpe), más un tono bajo que se desliza.
     creamy: function (c, out, n, t) {
-      var k = rand(0.96, 1.04);
-      var soft = c.createBiquadFilter();
-      soft.type = 'lowpass'; soft.frequency.value = 1400; soft.Q.value = 0.5;
-      soft.connect(out);
-      tone(c, soft, { t: t, from: 175 * k, to: 86 * k, sweep: 0.09, dur: 0.2, gain: 0.9, attack: 0.005 });
-      tone(c, soft, { t: t, from: 112 * k, to: 62 * k, sweep: 0.1, dur: 0.22, gain: 0.6, type: 'triangle', attack: 0.006 });
-      burst(c, soft, n, { t: t, freq: 420 * k, q: 0.6, dur: 0.05, gain: 0.25 });
-    },
-
-    // Firma del logo: tres notas de marimba que suben y un destello al final. No se usa en ningún otro lado.
-    logo: function (c, out, n, t) {
-      var notes = [784, 1047, 1319];
-      for (var i = 0; i < notes.length; i++) {
-        var tt = t + i * 0.075, d = i === notes.length - 1 ? 0.34 : 0.16;
-        tone(c, out, { t: tt, from: notes[i], dur: d, gain: 0.3, attack: 0.004 });
-        tone(c, out, { t: tt, from: notes[i] * 3.01, dur: 0.07, gain: 0.07, attack: 0.003 });   // golpe de madera
-      }
-      tone(c, out, { t: t + 0.2, from: 2093, dur: 0.22, gain: 0.05, attack: 0.01 });             // destello
+      var k = rand(0.96, 1.05);
+      var dur = 0.26;
+      // Estela de aire suave
+      var src = c.createBufferSource();
+      var bp = c.createBiquadFilter();
+      var g = c.createGain();
+      src.buffer = n; src.loop = true;
+      bp.type = 'bandpass'; bp.Q.value = 0.9;
+      bp.frequency.setValueAtTime(420 * k, t);
+      bp.frequency.exponentialRampToValueAtTime(1050 * k, t + 0.1);
+      bp.frequency.exponentialRampToValueAtTime(520 * k, t + dur);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(1.3, t + 0.05);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      var soft = c.createBiquadFilter();           // redondea: sin nada de agudos
+      soft.type = 'lowpass'; soft.frequency.value = 1300; soft.Q.value = 0.4;
+      src.connect(bp); bp.connect(soft); soft.connect(g); g.connect(out);
+      src.start(t, Math.random() * 0.1); src.stop(t + dur + 0.02);
+      // Cuerpo: un tono grave y redondo que sube y baja despacio
+      var o = c.createOscillator();
+      var og = c.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(230 * k, t);
+      o.frequency.exponentialRampToValueAtTime(330 * k, t + 0.09);
+      o.frequency.exponentialRampToValueAtTime(250 * k, t + dur);
+      og.gain.setValueAtTime(0.0001, t);
+      og.gain.linearRampToValueAtTime(0.3, t + 0.06);
+      og.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(og); og.connect(out);
+      o.start(t); o.stop(t + dur + 0.02);
     },
 
     // Interruptor de luz: dos "clacs" de plástico, el segundo más suave (resorte). Subir = más agudo.
@@ -170,7 +182,7 @@
 
   /* ---------- Eventos por atributo ---------- */
   // Cuánto espera un enlace que cambia de página antes de navegar, para que su sonido se escuche entero
-  var NAV_DELAY = { creamy: 170, logo: 280 };
+  var NAV_DELAY = { creamy: 200 };
 
   function changesPage(a, e) {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return false;

@@ -163,7 +163,7 @@ body {
   justify-content: center;
   background: var(--bg);
   opacity: 1;
-  transition: opacity 600ms var(--ease);
+  transition: opacity 450ms var(--ease);
   /* Red de seguridad: si algo falla, el loader se oculta solo */
   animation: loader-failsafe 1ms linear 15s forwards;
 }
@@ -251,11 +251,11 @@ body {
 }
 
 .is-playing .fill {
-  animation: fade-in 700ms var(--ease) var(--t-fill) both;
+  animation: fade-in 450ms var(--ease) var(--t-fill) both;
 }
 
 .is-playing .outline {
-  animation: fade-out 700ms var(--ease) var(--t-fill) both;
+  animation: fade-out 450ms var(--ease) var(--t-fill) both;
 }
 
 @keyframes fade-in {
@@ -441,19 +441,19 @@ body {
 
 .is-ready .home__ornament {
   opacity: 1;
-  transition: opacity 1000ms var(--ease) 250ms;
+  transition: opacity 800ms var(--ease) 150ms;
 }
 
 .is-ready .home__message {
   opacity: 1;
   transform: none;
   filter: none;
-  transition: opacity 1300ms var(--ease) 450ms, transform 1300ms var(--ease) 450ms, filter 1300ms var(--ease) 450ms;
+  transition: opacity 900ms var(--ease) 250ms, transform 900ms var(--ease) 250ms, filter 900ms var(--ease) 250ms;
 }
 
 .is-ready .home__character img {
   opacity: 1;
-  transition: opacity 1400ms var(--ease) 700ms;
+  transition: opacity 1000ms var(--ease) 400ms;
 }
 
 @media (max-width: 860px) {

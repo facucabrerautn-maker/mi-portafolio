@@ -36,7 +36,7 @@
     finished = true;
     clearTimers();
     loader.classList.add('is-leaving');
-    later(done, reduceMotion ? 0 : 650);
+    later(done, reduceMotion ? 0 : 450);
   }
 
   function svgEl(name, attrs) {
@@ -98,7 +98,7 @@
 
       if (reduceMotion) {
         loader.classList.add('is-static');
-        later(leave, 1200);
+        later(leave, 900);
         return;
       }
 
@@ -112,16 +112,17 @@
 
       strokes.forEach(function (el, i) {
         var isText = data.paths[i].g === 'text';
-        var delay = isText ? 450 + (textIndex++) * 40 : (logoIndex++) * 60;
-        var dur = Math.min(1800, 800 + 1000 * Math.sqrt(lens[i] / maxLen));
+        var delay = isText ? 200 + (textIndex++) * 18 : (logoIndex++) * 35;
+        var dur = Math.min(900, 450 + 450 * Math.sqrt(lens[i] / maxLen));
         el.style.setProperty('--len', lens[i].toFixed(1));
         el.style.setProperty('--delay', delay + 'ms');
         el.style.setProperty('--dur', dur + 'ms');
         end = Math.max(end, delay + dur);
       });
 
-      var tFill = Math.round(end + 120);  // el relleno empieza cuando todos los contornos terminaron
-      var tLeave = tFill + 700 + 1300;    // relleno (700 ms) + pausa con el dibujo completo
+      // Duración total ≈ 2,6 s: dibujo (~1,4 s) + relleno (450 ms) + breve pausa + salida (450 ms)
+      var tFill = Math.round(end + 60);   // el relleno empieza cuando todos los contornos terminaron
+      var tLeave = tFill + 450 + 250;     // relleno + pausa con el dibujo completo
 
       loader.style.setProperty('--t-fill', tFill + 'ms');
 

@@ -78,7 +78,7 @@
       '<a class="skip-link" href="#" data-skip-link data-i18n="a11y.skip">Saltar al contenido</a>' +
       '<header class="site-header" id="site-header">' +
         '<div class="site-header__inner">' +
-          '<a class="site-header__brand" href="' + (isHome ? '#inicio' : 'index.html') + '" data-sound="logo" data-i18n-label="a11y.home" aria-label="Facu — Inicio">' +
+          '<a class="site-header__brand" href="' + (isHome ? '#inicio' : 'index.html') + '" data-i18n-label="a11y.home" aria-label="Facu — Inicio">' +
             '<svg class="site-header__logo" viewBox="0 0 1515 623" focusable="false" aria-hidden="true"></svg>' +
           '</a>' +
           '<nav class="site-header__nav" data-i18n-label="a11y.mainNav" aria-label="Navegación principal">' +
