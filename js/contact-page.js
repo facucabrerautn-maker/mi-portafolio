@@ -5,27 +5,8 @@
   var container = document.querySelector('.contact-page__links');
   if (!container) return;
 
-  // Datos de contacto - edita aquí tus enlaces reales
-  var contacts = [
-    {
-      key: 'github',
-      href: 'https://github.com/tu-usuario',  // Cambia por tu usuario
-      icon: 'github',
-      external: true
-    },
-    {
-      key: 'email',
-      href: 'mailto:tu-email@ejemplo.com',  // Cambia por tu email
-      icon: 'gmail',
-      external: false
-    },
-    {
-      key: 'whatsapp',
-      href: 'https://wa.me/54911XXXXXXXX',  // Cambia por tu número (formato internacional sin + ni espacios)
-      icon: 'whatsapp',
-      external: true
-    }
-  ];
+  // Los enlaces se editan en js/site-data.js
+  var contacts = window.SITE.contacts;
 
   var currentLang = document.documentElement.lang || 'es';
 

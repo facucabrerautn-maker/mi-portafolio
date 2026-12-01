@@ -15,6 +15,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <script>document.documentElement.className = 'js';</script>
+  <script src="js/site-data.js"></script>
   <script src="js/layout.js"></script>
   <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -36,6 +37,13 @@
           <svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M12 0c.7 6.4 4.6 10.3 12 12-7.4 1.7-11.3 5.6-12 12-.7-6.4-4.6-10.3-12-12C7.4 10.3 11.3 6.4 12 0z"/></svg>
         </div>
         <p class="home__message" data-i18n="home.message">Si tenés una idea en mente o querés que <em>trabajemos juntos</em>, me encantará escucharte.</p>
+        <!-- Mismo estilo que las tarjetas de Contacto, apenas más destacado -->
+        <a class="contact-page__link contact-page__link--cv home__cta" href="contacto.html" data-sound-hover="card">
+          <span class="contact-page__text" data-i18n="home.cta">Hablemos</span>
+          <span class="contact-page__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
       </div>
 
       <!-- Personaje acostado en una isla flotante: recorte con transparencia, abajo a la derecha -->
@@ -59,6 +67,7 @@
 
   <script src="js/i18n.js"></script>
   <script src="js/sound.js"></script>
+  <script src="js/icons.js"></script>
   <script src="assets/logo-paths.js"></script>
   <script src="js/loader.js"></script>
   <script src="js/sky.js"></script>

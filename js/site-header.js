@@ -151,6 +151,16 @@
     window.addEventListener('scroll', update, { passive: true });
   }
 
+  /* ---------- Botón "volver arriba" del footer ---------- */
+  function initBackToTop() {
+    var btn = document.querySelector('[data-top-btn]');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+    });
+  }
+
   /* ---------- Enlace "saltar al contenido" ---------- */
   function initSkipLink() {
     var link = document.querySelector('[data-skip-link]');
@@ -170,6 +180,7 @@
   initSmoothScroll();
   initScrollState();
   initSkipLink();
+  initBackToTop();
 
   /* Exponer funciones para debugging si se necesita */
   window.SiteHeader = {

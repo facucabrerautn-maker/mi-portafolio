@@ -9,7 +9,8 @@
       nav: { projects: 'Proyectos', about: 'Sobre mí', stack: 'Stack', contact: 'Contacto' },
       home: {
         message: 'Si tenés una idea en mente o querés que <em>trabajemos juntos</em>, me encantará escucharte.',
-        hint: 'Arrastrá para explorar'
+        hint: 'Arrastrá para explorar',
+        cta: 'Hablemos'
       },
       meta: {
         home: {
@@ -42,6 +43,7 @@
       contact: {
         title: 'Contacto',
         github: 'GitHub',
+        linkedin: 'LinkedIn',
         email: 'Email',
         whatsapp: 'WhatsApp',
         cvLabel: 'CV / Curriculum',
@@ -53,6 +55,8 @@
         home: 'Facu — Inicio',
         mainNav: 'Navegación principal',
         footerNav: 'Navegación del pie de página',
+        footerSocial: 'Mis enlaces',
+        top: 'Volver arriba',
         controls: 'Controles del sitio',
         contactMethods: 'Métodos de contacto',
         reel: 'Carrete de proyectos',
@@ -67,13 +71,18 @@
         live: 'Proyecto {i} de {n}: {name}'
       },
       lang: { current: 'ES' },
-      footer: { rights: 'Todos los derechos reservados' }
+      footer: {
+        cta: '¿Tenés una idea? <em>Hablemos</em>.',
+        available: 'Disponible para proyectos',
+        credit: 'Diseñado y desarrollado por mí'
+      }
     },
     en: {
       nav: { projects: 'Projects', about: 'About', stack: 'Stack', contact: 'Contact' },
       home: {
         message: 'If you have an idea in mind or want us to <em>work together</em>, I\'d love to hear from you.',
-        hint: 'Drag to explore'
+        hint: 'Drag to explore',
+        cta: 'Connect'
       },
       meta: {
         home: {
@@ -106,6 +115,7 @@
       contact: {
         title: 'Contact',
         github: 'GitHub',
+        linkedin: 'LinkedIn',
         email: 'Email',
         whatsapp: 'WhatsApp',
         cvLabel: 'CV / Resume',
@@ -117,6 +127,8 @@
         home: 'Facu — Home',
         mainNav: 'Main navigation',
         footerNav: 'Footer navigation',
+        footerSocial: 'My links',
+        top: 'Back to top',
         controls: 'Site controls',
         contactMethods: 'Contact methods',
         reel: 'Project reel',
@@ -131,7 +143,11 @@
         live: 'Project {i} of {n}: {name}'
       },
       lang: { current: 'EN' },
-      footer: { rights: 'All rights reserved' }
+      footer: {
+        cta: 'Got an idea? <em>Let\'s talk</em>.',
+        available: 'Available for projects',
+        credit: 'Designed and developed by me'
+      }
     }
   };
 

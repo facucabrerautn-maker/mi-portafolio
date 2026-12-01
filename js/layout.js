@@ -121,15 +121,35 @@
   });
 
   define('site-footer', function () {
+    var site = window.SITE || { contacts: [], email: '' };
+    var social = site.contacts.map(function (c) {
+      return '<li><a class="site-footer__social-link" href="' + c.href + '"' +
+        (c.external ? ' target="_blank" rel="noopener noreferrer"' : '') +
+        ' data-icon="' + c.icon + '" data-i18n-label="contact.' + c.key + '" aria-label="' + c.key + '" data-sound-hover="blop"></a></li>';
+    }).join('');
     return '' +
       '<footer class="site-footer">' +
         '<div class="site-footer__inner">' +
-          '<nav class="site-footer__nav" data-i18n-label="a11y.footerNav" aria-label="Navegación del pie de página">' +
-            '<ul class="site-footer__list">' + navItems('site-footer__link') + '</ul>' +
-          '</nav>' +
-          '<p class="site-footer__copy">' +
-            '<span class="footer-brand">Made by Facu</span> · <span data-i18n="footer.rights">Todos los derechos reservados</span>' +
-          '</p>' +
+          '<div class="site-footer__top">' +
+            '<div class="site-footer__intro">' +
+              '<p class="site-footer__cta" data-i18n="footer.cta">¿Tenés una idea? <em>Hablemos</em>.</p>' +
+              '<a class="site-footer__email" href="mailto:' + site.email + '">' + site.email + '</a>' +
+              '<p class="site-footer__status"><span class="site-footer__dot" aria-hidden="true"></span><span data-i18n="footer.available">Disponible para proyectos</span></p>' +
+            '</div>' +
+            '<div class="site-footer__side">' +
+              '<ul class="site-footer__social" data-i18n-label="a11y.footerSocial" aria-label="Mis enlaces">' + social + '</ul>' +
+              '<nav class="site-footer__nav" data-i18n-label="a11y.footerNav" aria-label="Navegación del pie de página">' +
+                '<ul class="site-footer__list">' + navItems('site-footer__link', 'creamy') + '</ul>' +
+              '</nav>' +
+            '</div>' +
+          '</div>' +
+          '<div class="site-footer__bottom">' +
+            '<p class="site-footer__copy">© ' + new Date().getFullYear() + ' ' + (site.name || '') + ' · <span data-i18n="footer.credit">Diseñado y desarrollado por mí</span></p>' +
+            '<button class="site-footer__top-btn" type="button" data-top-btn data-sound="creamy">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7"/></svg>' +
+              '<span data-i18n="a11y.top">Volver arriba</span>' +
+            '</button>' +
+          '</div>' +
         '</div>' +
       '</footer>';
   });
