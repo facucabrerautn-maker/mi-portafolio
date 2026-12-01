@@ -31,7 +31,13 @@
         }
       },
       about: {
-        content: '<p>Soy Facundo, estudiante de programación apasionado por crear experiencias digitales que sean funcionales, bonitas y accesibles.</p><p>Me gusta entender cómo funcionan las cosas por dentro: desde el navegador hasta el servidor, pasando por la base de datos. Disfruto escribir código limpio, bien estructurado y que otros puedan leer y mantener.</p><p>Cuando no estoy programando, me encontrarás aprendiendo algo nuevo, jugando videojuegos o tomando mate.</p>'
+        content: '<p>Soy Facundo, estudiante de programación apasionado por crear experiencias digitales funcionales, bonitas y accesibles.</p><p>Me gusta entender cómo funcionan las cosas por dentro: del navegador al servidor, pasando por la base de datos.</p>',
+        mapLabel: 'Mapa de Argentina con la provincia de Mendoza resaltada',
+        map: { eyebrow: 'Ubicación', title: 'Mendoza, Argentina', text: 'Vivo al pie de la cordillera de los Andes.' },
+        uni: { eyebrow: 'Estudios', title: 'Universidad Tecnológica Nacional', text: 'Estudio programación y sigo aprendiendo todos los días.', link: 'Visitar sitio oficial' },
+        myth: { eyebrow: 'Curiosidad', title: 'Mitología griega', text: 'Me fascinan sus dioses, héroes y monstruos: siempre hay un mito para explicar algo.' },
+        music: { eyebrow: 'Música', title: 'Música y guitarra', text: 'Amante de la música. Cuando dejo el teclado, agarro la guitarra.' },
+        games: { eyebrow: 'Hobby', title: 'Videojuegos', text: 'Además de programar, me encanta jugar: mundos para explorar y desafíos para resolver.' }
       },
       stack: {
         title: 'Stack tecnológico',
@@ -103,7 +109,13 @@
         }
       },
       about: {
-        content: '<p>I\'m Facundo, a programming student passionate about creating digital experiences that are functional, beautiful, and accessible.</p><p>I like understanding how things work under the hood: from the browser to the server, through the database. I enjoy writing clean, well-structured code that others can read and maintain.</p><p>When I\'m not coding, you\'ll find me learning something new, playing video games, or drinking mate.</p>'
+        content: '<p>I\'m Facundo, a programming student passionate about creating digital experiences that are functional, beautiful and accessible.</p><p>I like understanding how things work under the hood: from the browser to the server, through the database.</p>',
+        mapLabel: 'Map of Argentina with the province of Mendoza highlighted',
+        map: { eyebrow: 'Location', title: 'Mendoza, Argentina', text: 'I live at the foot of the Andes mountains.' },
+        uni: { eyebrow: 'Education', title: 'National Technological University', text: 'I study programming and keep learning every day.', link: 'Visit official website' },
+        myth: { eyebrow: 'Curiosity', title: 'Greek mythology', text: 'I\'m fascinated by its gods, heroes and monsters: there\'s always a myth to explain something.' },
+        music: { eyebrow: 'Music', title: 'Music & guitar', text: 'Music lover. When I leave the keyboard, I pick up the guitar.' },
+        games: { eyebrow: 'Hobby', title: 'Video games', text: 'Besides coding, I love playing: worlds to explore and challenges to solve.' }
       },
       stack: {
         title: 'Tech Stack',
