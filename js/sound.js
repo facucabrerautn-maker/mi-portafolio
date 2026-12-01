@@ -1,28 +1,21 @@
 /* ==========================================================================
    Sonidos de la interfaz.
-   - Casi todo se sintetiza con Web Audio: no hay archivos que descargar.
-     (Solo "on" y "off", el sonido del botón de altavoz, vienen de assets/sounds/.)
+   - Todo se sintetiza con Web Audio: no hay archivos de audio que descargar.
    - Apagado por defecto: solo suena si la persona activa el botón de sonido de la cabecera.
    - Desde HTML:  data-sound="creamy"       → suena al hacer clic
                   data-sound-hover="blop"   → suena al pasar el cursor (nunca en pantallas táctiles)
    - Desde JS:    Sound.play('switch-on')
-   - Nombres: creamy · switch-on · switch-off · lang · blop · card · on · off
+   - Nombres: creamy · switch-on · switch-off · on · off · blop · card
    - Los enlaces con data-sound esperan un instante antes de cambiar de página (si el sonido está activo),
      para que se alcance a escuchar antes de que el navegador cargue la otra página.
    ========================================================================== */
 (function () {
   'use strict';
 
-  var FILES = {
-    on:  { src: 'assets/sounds/on.mp3',  volume: 0.8 },
-    off: { src: 'assets/sounds/off.mp3', volume: 0.8 }
-  };
-
   var enabled = false;
   var ctx = null;
   var master = null;
   var noiseBuf = null;
-  var cache = {};
   var lastHover = 0;
 
   function rand(a, b) { return a + Math.random() * (b - a); }
@@ -88,6 +81,10 @@
     'switch-on': function (c, out, n, t) { lightSwitch(c, out, n, t, 1); },
     'switch-off': function (c, out, n, t) { lightSwitch(c, out, n, t, 0); },
 
+    // Altavoz activado / silenciado
+    on:  function (c, out, n, t) { speaker(c, out, true)(t); },
+    off: function (c, out, n, t) { speaker(c, out, false)(t); },
+
     // Burbuja: un "blop" corto con la altura subiendo rápido
     blop: function (c, out, n, t) {
       var base = rand(330, 430);
@@ -101,29 +98,34 @@
       tone(c, out, { t: t, from: base, to: base * 1.9, sweep: 0.11, dur: 0.24, gain: 0.22, attack: 0.012 });
       var b2 = base * 2.4 * rand(0.95, 1.05);
       tone(c, out, { t: t + 0.11, from: b2, to: b2 * 1.5, sweep: 0.06, dur: 0.12, gain: 0.07, attack: 0.008 });
-    },
-
-    // Idioma: dos notas suaves; ES suena más grave, EN más aguda
-    lang: function (c, out, n, t, v) {
-      var notes = v === 'en' ? [659, 880] : [523, 698];
-      for (var i = 0; i < 2; i++) {
-        tone(c, out, { t: t + i * 0.085, from: notes[i], dur: 0.2, gain: 0.32, attack: 0.006 });
-        tone(c, out, { t: t + i * 0.085, from: notes[i] * 2, dur: 0.08, gain: 0.04, attack: 0.006 });
-      }
     }
   };
 
+  // Interruptor de luz, suave: dos "tacs" redondos y cortos (el segundo, el resorte, más bajo) filtrados
+  // para que no tengan agudos. Prender suena un poco más agudo que apagar.
   function lightSwitch(c, out, n, t, up) {
-    var a = up ? 1900 : 1500;
-    var b = up ? 1150 : 880;
-    // Primer clac: seco y agudo
-    burst(c, out, n, { t: t, filter: 'bandpass', freq: 2200, q: 0.6, dur: 0.012, gain: 0.45 });
-    tone(c, out, { t: t, from: a, to: a * 0.6, sweep: 0.012, dur: 0.03, gain: 0.3, type: 'square', attack: 0.001 });
-    tone(c, out, { t: t, from: 260, to: 150, sweep: 0.03, dur: 0.06, gain: 0.35 });
-    // Segundo clac: el resorte, un poco más tarde y más grave
+    var f = up ? 1 : 0.8;
+    var soft = c.createBiquadFilter();
+    soft.type = 'lowpass'; soft.frequency.value = 2600; soft.Q.value = 0.5;
+    soft.connect(out);
+    burst(c, soft, n, { t: t, freq: 1500 * f, q: 0.8, dur: 0.012, gain: 0.3 });
+    tone(c, soft, { t: t, from: 900 * f, to: 540 * f, sweep: 0.02, dur: 0.05, gain: 0.3, attack: 0.002 });
     var t2 = t + 0.05;
-    burst(c, out, n, { t: t2, filter: 'bandpass', freq: 1800, q: 1, dur: 0.014, gain: 0.35 });
-    tone(c, out, { t: t2, from: b, to: b * 0.65, sweep: 0.014, dur: 0.035, gain: 0.22, type: 'square', attack: 0.001 });
+    burst(c, soft, n, { t: t2, freq: 1100 * f, q: 0.8, dur: 0.012, gain: 0.18 });
+    tone(c, soft, { t: t2, from: 640 * f, to: 400 * f, sweep: 0.02, dur: 0.045, gain: 0.2, attack: 0.002 });
+  }
+
+  // Altavoz: dos notas suaves y apagadas (sube al activar, baja al silenciar), sin ataque
+  function speaker(c, out, up) {
+    var soft = c.createBiquadFilter();
+    soft.type = 'lowpass'; soft.frequency.value = 1800; soft.Q.value = 0.3;
+    soft.connect(out);
+    return function (t) {
+      var notes = up ? [440, 587] : [587, 440];
+      for (var i = 0; i < 2; i++) {
+        tone(c, soft, { t: t + i * 0.09, from: notes[i], dur: 0.2, gain: 0.14, attack: 0.025 });
+      }
+    };
   }
 
   /* ---------- Reproducción ---------- */
@@ -142,20 +144,10 @@
     return ctx;
   }
 
-  function playFile(def) {
-    var a = cache[def.src] || (cache[def.src] = new Audio(def.src));
-    var node = a.cloneNode();
-    node.volume = def.volume;
-    var p = node.play();
-    if (p && p.catch) p.catch(function () { /* el navegador aún no permite audio */ });
-  }
-
   // options.force: suena aunque el sonido esté silenciado (para despedir el sonido con su "off")
-  // options.variant: variante del sonido (p. ej. 'es' / 'en' en "lang")
   function play(name, options) {
     if (!(enabled || (options && options.force))) return;
     try {
-      if (FILES[name]) return playFile(FILES[name]);
       var fn = SYNTH[name];
       var c = fn && audioCtx();
       if (c) fn(c, master, noiseBuf, c.currentTime + 0.005, options && options.variant);
@@ -201,11 +193,6 @@
     isEnabled: function () { return enabled; },
     setEnabled: function (on) {
       enabled = !!on;
-      if (enabled) {
-        Object.keys(FILES).forEach(function (k) {
-          if (!cache[FILES[k].src]) cache[FILES[k].src] = new Audio(FILES[k].src);
-        });
-      }
     },
     // Solo para pruebas: renderiza un sonido sintetizado sin reproducirlo
     _render: function (name, variant) {

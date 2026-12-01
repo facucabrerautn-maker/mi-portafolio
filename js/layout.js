@@ -133,7 +133,7 @@
           '<div class="site-footer__top">' +
             '<div class="site-footer__intro">' +
               '<p class="site-footer__cta" data-i18n="footer.cta">¿Tenés una idea? <em>Hablemos</em>.</p>' +
-              '<a class="site-footer__email" href="mailto:' + site.email + '">' + site.email + '</a>' +
+              '<a class="site-footer__email" href="' + site.emailHref + '" target="_blank" rel="noopener noreferrer">' + site.email + '</a>' +
               '<p class="site-footer__status"><span class="site-footer__dot" aria-hidden="true"></span><span data-i18n="footer.available">Disponible para proyectos</span></p>' +
             '</div>' +
             '<div class="site-footer__side">' +
@@ -144,7 +144,7 @@
             '</div>' +
           '</div>' +
           '<div class="site-footer__bottom">' +
-            '<p class="site-footer__copy">© ' + new Date().getFullYear() + ' ' + (site.name || '') + ' · <span data-i18n="footer.credit">Diseñado y desarrollado por mí</span></p>' +
+            '<p class="site-footer__copy">© ' + (site.year || 2026) + ' ' + (site.name || '') + ' · <span data-i18n="footer.credit">Diseñado y desarrollado por mí</span></p>' +
             '<button class="site-footer__top-btn" type="button" data-top-btn data-sound="creamy">' +
               '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7"/></svg>' +
               '<span data-i18n="a11y.top">Volver arriba</span>' +

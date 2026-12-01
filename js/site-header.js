@@ -112,9 +112,7 @@
 
     langBtn.addEventListener('click', function () {
       var current = document.documentElement.lang || 'es';
-      var next = current === 'es' ? 'en' : 'es';
-      applyLang(next);
-      window.Sound.play('lang', { variant: next });
+      applyLang(current === 'es' ? 'en' : 'es');
     });
   }
 
